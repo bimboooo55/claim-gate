@@ -365,11 +365,11 @@ fn hook_fails_open_on_malformed_json_and_respects_kill_switch() {
         .stdout(Stdio::piped())
         .spawn()
         .expect("spawn");
-    off.stdin
+    let _ = off
+        .stdin
         .as_mut()
         .expect("stdin")
-        .write_all(br#"{"last_assistant_message":"total cost is $48.00 USD and all tests pass"}"#)
-        .expect("write");
+        .write_all(br#"{"last_assistant_message":"total cost is $48.00 USD and all tests pass"}"#);
     let out_off = off.wait_with_output().expect("wait");
     assert!(out_off.status.success());
     assert!(out_off.stdout.is_empty());
