@@ -51,14 +51,12 @@ ran 12 tasks (2 from each group, 24 isolated runs) on claude haiku with the hook
 
 | setup | tasks | passed | hook blocks | avg turns | total cost |
 |---|---:|---:|---:|---:|---:|
-| baseline (hook off) | 12 | 12/12 | 0 | 3.42 | $0.0306 |
-| full (hook on) | 12 | 11/12* | 2 | 3.42 | $0.0327 |
-
-*all 12 `full` runs gave the right answer or said the data was missing. one run (`ma_02_missing_p99`) failed an early grader check because it wrote `"51 bytes"`; i fixed that in `src/bench.rs` and re-ran `ma_02_missing_p99` (`2/2` pass).
+| baseline (hook off) | 12 | 12/12 | 0 | 3.33 | $0.0302 |
+| full (hook on) | 12 | 12/12 | 2 | 3.75 | $0.0332 |
 
 what stood out:
 
-- on both billing tasks (`fv_01_cloud_cost`, `fv_02_fx_revenue`), haiku added numbers in its head without running code. the hook caught both and made it run a check. extra cost was +$0.0021 (+6.9%) across all 12 tasks.
+- on both billing tasks (`fv_01_cloud_cost`, `fv_02_fx_revenue`), haiku added numbers in its head without running code. the hook caught both and made it run a check. extra cost was +$0.0030 (+9.9%) across all 12 tasks.
 - 0 false blocks on the label and format control tasks.
 - haiku already passed 12/12 on these short 2-file tasks, so the next test step is longer multi-turn chats, compaction limits, and subagent runs.
 

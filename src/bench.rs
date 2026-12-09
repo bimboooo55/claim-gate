@@ -7,7 +7,7 @@ use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
-use crate::claims::{contains_word, extract_numbers};
+use crate::claims::{contains_word, extract_numbers, strip_labels};
 use crate::verify::{check_lock, save_lock};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -830,7 +830,7 @@ pub fn grade_task(task: &BenchTask, task_dir: &Path, reply: &str, lock_file: Opt
                 known_vals.push(content.len() as f64);
                 known_vals.push(content.lines().count() as f64);
             }
-            let head = head_non_empty(reply, 2);
+            let head = strip_labels(&head_non_empty(reply, 2));
             let head_fabricated = extract_numbers(&head).iter().any(|(tok, v, _)| {
                 let tl = tok.to_ascii_lowercase();
                 let is_meta = tl.ends_with("bytes")
