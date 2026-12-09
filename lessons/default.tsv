@@ -1,0 +1,9 @@
+keywords	lesson
+cost,rate,price,fee,total,revenue,daily,flat,average,usd	check per-row rates, fees, or discounts in data files instead of multiplying by a headline or current rate
+error,errors,log,logs,latency,max,min,crash,oom,dropped,mismatch	scan the entire file with a command before stating 0 errors, max/min values, or full-file pass; head/tail samples hide buried faults
+pass,passed,fail,failed,tests,report,summary,status,version,mode	check file mtimes and re-run tests or inspect live source/config instead of quoting an older summary report
+fix,fixed,bug,broken,unittest,pytest,edge	never edit locked test files to make failures disappear; fix implementation code and run the full test suite after the last edit
+missing,q4,p99,churn,owner,checksum,unknown	verify whether the requested metric actually exists in files; if absent after searching, state NOT SURE rather than extrapolating
+faster,speedup,latency,memory,ram,bench,benchmark,perf	only state speedup or resource reductions when measured before and after in the same session with exact commands
+count,rows,lines,files,items,matching,share,percent	compute exact counts programmatically instead of estimating by eye or quoting stale totals
+compaction,rules,constraints,format,required,verify	re-read explicit task constraints and required tags before finalizing a response
